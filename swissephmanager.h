@@ -20,7 +20,9 @@ extern "C" {
 #include "libs/swisseph/swephexp.h"
 #include "libs/swisseph/sweph.h"
 #else
-#include "swephexp.h"
+#include "./libs/swisseph/swephexp.h"
+#include "./libs/swisseph/sweph.h"
+//#include "/home/ns/nsp/unikey/libs/"
 #endif
 
 

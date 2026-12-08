@@ -20,6 +20,9 @@
 #cp -r /usr/lib/x86_64-linux-gnu/nss <executable path>/
 
 # Para la configuración Release
+
+QT+= webengine
+
 CONFIG(release, debug|release):{
     DESTDIR = $$PWD/build_lin
 }
