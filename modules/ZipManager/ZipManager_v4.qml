@@ -431,7 +431,10 @@ Rectangle{
         c='uqp7z'
         let idName=c
 
-        c=r.app7ZipPath+' x "'+r.uZipFilePath.replace(/\"/g, '')+'" -o"'+folderPath.replace(/\"/g, '')+'" -aoa -bsp1'
+        //El switch -bsp1 (progreso) no existe en p7zip 9.20 (Ubuntu/Lubuntu 16.04):
+        //con ese parámetro 7z no descomprime nada. Solo se usa en Windows (7-Zip moderno).
+        let bsp=Qt.platform.os==='windows'?' -bsp1':''
+        c=r.app7ZipPath+' x "'+r.uZipFilePath.replace(/\"/g, '')+'" -o"'+folderPath.replace(/\"/g, '')+'" -aoa'+bsp
         let cmd=c
 
         c='        proc7ZipStdOut(logData, \''+url+'\',  \''+folderPath+'\', \''+zipFileName+'\')\n'
