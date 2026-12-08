@@ -501,6 +501,9 @@ Window {
                             unik.clearComponentCache()
                             let args=[]
                             args.push('-folder='+""+mainPath.replace(/\"/g, ''))
+                            //Se reenvían a la app los argumentos que no son de UniKey (ej. -url=https://...)
+                            let argsApp=getArgsApp()
+                            for(let ia=0;ia<argsApp.length;ia++)args.push(argsApp[ia])
                             tClose.restart()
                             u.restart(args, ""+mainPath.replace(/\"/g, ''))
                             //app.close()
@@ -1006,12 +1009,30 @@ Window {
     }
 
 
+    //Argumentos propios de la app QML (todo lo que no es de UniKey), ej: -url=https://...
+    function getArgsApp(){
+        let ret=[]
+        let propios=['-folder', '-git', '-ugit', '-nocfg', '-install', '-dev', '-dep']
+        let args=Qt.application.arguments
+        for(let i=1;i<args.length;i++){
+            let a=''+args[i]
+            let esPropio=false
+            for(let i2=0;i2<propios.length;i2++){
+                if(a===propios[i2] || a.indexOf(propios[i2]+'=')===0){
+                    esPropio=true
+                    break
+                }
+            }
+            if(!esPropio)ret.push(a)
+        }
+        return ret
+    }
     function getArgsIndex(args, arg){
         //let args=app.appArgs
         let ret=-1
         for(var i=0;i<args.length;i++){
             let a=args[i]
-            if(a.indexOf('-'+arg+'=')>=0 || a.indexOf('-'+arg+'')>=0){
+            if(a.indexOf('-'+arg+'=')===0 || a===('-'+arg)){
                 ret=i
                 break
             }
@@ -1023,11 +1044,8 @@ Window {
         let ret=''
         for(var i=0;i<args.length;i++){
             let a=args[i]
-            if(a.indexOf('-'+typeArg+'=')>=0){
-                let m0=a.split(typeArg+'=')
-                if(m0.length>1){
-                    ret=m0[1]
-                }
+            if(a.indexOf('-'+typeArg+'=')===0){
+                ret=a.substring(('-'+typeArg+'=').length)
                 break
             }
         }
@@ -1393,16 +1411,16 @@ Terminal=false'
         let urlGit=''
         let args=Qt.application.arguments
         for(var i=0;i<args.length;i++){
-            if(args[i].indexOf('-ugit=')>=0){
+            if(args[i].indexOf('-ugit=')===0){
                 let m0=args[i].split('-ugit=')
                 urlGit=m0[1]
             }
-            if(args[i].indexOf('-dev')>=0){
+            if(args[i].indexOf('-dev')===0){
                 apps.dev=true
                 app.flags=Qt.Window
                 app.visibility='Maximized'
             }
-            if(args[i].indexOf('-dep')>=0){
+            if(args[i].indexOf('-dep')===0){
                 apps.dev=true
                 apps.dep=true
                 app.flags=Qt.Window
@@ -1420,16 +1438,16 @@ Terminal=false'
         let urlGit=''
         let args=Qt.application.arguments
         for(var i=0;i<args.length;i++){
-            if(args[i].indexOf('-git=')>=0){
+            if(args[i].indexOf('-git=')===0){
                 let m0=args[i].split('-git=')
                 urlGit=m0[1]
             }
-            if(args[i].indexOf('-dev')>=0){
+            if(args[i].indexOf('-dev')===0){
                 apps.dev=true
                 app.flags=Qt.Window
                 app.visibility='Maximized'
             }
-            if(args[i].indexOf('-dep')>=0){
+            if(args[i].indexOf('-dep')===0){
                 apps.dev=true
                 apps.dep=true
                 app.flags=Qt.Window
@@ -1451,22 +1469,22 @@ Terminal=false'
         let folder=''
         let args=Qt.application.arguments
         for(var i=0;i<args.length;i++){
-            if(args[i].indexOf('-folder=')>=0){
+            if(args[i].indexOf('-folder=')===0){
                 let m0=args[i].split('-folder=')
                 folder=m0[1]
             }
-            if(args[i].indexOf('-dev')>=0){
+            if(args[i].indexOf('-dev')===0){
                 apps.dev=true
                 app.flags=Qt.Window
                 app.visibility='Maximized'
             }
-            if(args[i].indexOf('-dep')>=0){
+            if(args[i].indexOf('-dep')===0){
                 apps.dev=true
                 apps.dep=true
                 app.flags=Qt.Window
                 app.visibility='Maximized'
             }
-            if(args[i].indexOf('-install')>=0){
+            if(args[i].indexOf('-install')===0){
                 mkAccDir=true
             }
         }

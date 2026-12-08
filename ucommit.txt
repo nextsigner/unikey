@@ -1,1 +1,1 @@
-Se quita -bsp1 de 7z en GNU/Linux (p7zip 9.20 no lo soporta)
+Se reenvian a la app los argumentos que no son de UniKey (ej. -url=)
