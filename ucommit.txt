@@ -1,1 +1,1 @@
-i7: Se actualiza swissephmanager
+Fix 7z extraction in Linux by checking -bsp1 support
